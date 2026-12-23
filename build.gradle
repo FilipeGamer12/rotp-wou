@@ -55,7 +55,7 @@ minecraft {
             args '--mod', "$mod_id", '--all', '--output', file('src/generated/resources/'), '--existing', file('src/main/resources/')
 
             mods {
-                rotp_mwp {
+                "$mod_id" {
                     source sourceSets.main
                 }
             }
@@ -101,6 +101,9 @@ def replaceProperties = [
 ]
 
 processResources {
+    // Arquivos de trabalho que o jogo não usa
+    exclude '**/*.java', '**/*_old.*', '**/action_old/**', '**/animations/animations.json'
+
     inputs.properties replaceProperties
 
     filesMatching(resourceTargets) {

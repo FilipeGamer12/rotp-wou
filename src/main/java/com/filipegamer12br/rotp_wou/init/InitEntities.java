@@ -2,6 +2,7 @@ package com.filipegamer12br.rotp_wou.init;
 
 import com.filipegamer12br.rotp_wou.WonderOfYouAddon;
 import com.filipegamer12br.rotp_wou.entity.CarProjectileEntity;
+import com.filipegamer12br.rotp_wou.entity.PhantomEntity;
 
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.EntityClassification;
@@ -18,4 +19,13 @@ public class InitEntities {
                     .sized(2F, 2F)
                     .setUpdateInterval(2) // Intervalo em ticks para atualização
                     .build(WonderOfYouAddon.MOD_ID + ":car_projectile"));
+
+    public static final RegistryObject<EntityType<PhantomEntity>> PHANTOM = ENTITIES.register("projection_phantom",
+            () -> EntityType.Builder.<PhantomEntity>of(PhantomEntity::new, EntityClassification.MISC)
+                    .sized(0.7F, 2.1F)
+                    .clientTrackingRange(4)
+                    .setUpdateInterval(2)
+                    .noSave()
+                    .noSummon()
+                    .build(WonderOfYouAddon.MOD_ID + ":projection_phantom"));
     }

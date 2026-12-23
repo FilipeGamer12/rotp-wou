@@ -47,6 +47,12 @@ public class InitSounds {
     public static final RegistryObject<SoundEvent> CAR_HURT = SOUNDS.register("car_damage",
             () -> new SoundEvent(new ResourceLocation(WonderOfYouAddon.MOD_ID, "car_damage")));
 
+    public static final RegistryObject<SoundEvent> CAR_HORN = SOUNDS.register("car_horn",
+            () -> new SoundEvent(new ResourceLocation(WonderOfYouAddon.MOD_ID, "car_horn"))); // aviso do carro
+
+    public static final RegistryObject<SoundEvent> CAR_ENGINE = SOUNDS.register("car_engine",
+            () -> new SoundEvent(new ResourceLocation(WonderOfYouAddon.MOD_ID, "car_engine"))); // investida
+
 
 
     public static final OstSoundList WOU_OST = new OstSoundList(

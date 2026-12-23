@@ -11,7 +11,31 @@
   "action.rotp_wou.calamity_active": "Calamidade: Ativa",
   "action.rotp_wou.explosion": "Explodir %s",
   "action.rotp_wou.lightning_strike": "Ataque de Raios",
-  "action.rotp_wou.calamity_car_attack": "Ataque de Carro?!",
+  "action.rotp_wou.car_attack": "Ataque de Carro?!",
+  "action.rotp_wou.calamity_car_ram": "Ataque de Carro: Contra-ataque",
+  "action.rotp_wou.calamity_infuse": "Infundir Calamidade",
+  "action.rotp_wou.calamity_infuse_remove": "Remover Calamidade",
+  "action.rotp_wou.projection": "Projeção",
+  "action.rotp_wou.akefu_disguise": "Disfarce: Satoru Akefu",
+
+  "entity.rotp_wou.car_projectile": "Carro",
+  "entity.rotp_wou.satoru_akefu": "Satoru Akefu",
+
+  "death.attack.rotp_wou.calamity": "%1$s sofreu uma calamidade ao perseguir %2$s",
+  "death.attack.rotp_wou.calamity.item": "%1$s sofreu uma calamidade ao perseguir %2$s (%3$s)",
+
+  "death.attack.rotp_wou.infused": "%1$s encostou em um bloco amaldiçoado por %2$s",
+  "death.attack.rotp_wou.infused.item": "%1$s encostou em um bloco amaldiçoado por %2$s",
+  "death.attack.rotp_wou.infused_unknown": "%1$s encostou em um bloco amaldiçoado",
+  "death.attack.rotp_wou.infused_unknown.player": "%1$s encostou em um bloco amaldiçoado",
+  "entity.rotp_wou.projection_phantom": "Wonder of You?",
+  "rotp_wou.infuse.count": "Blocos com calamidade: %s/%s",
+  "rotp_wou.infuse.not_infused": "Este bloco não tem uma calamidade sua",
+  "rotp_wou.infuse.all_removed": "Todas as suas calamidades foram removidas (%s)",
+  "rotp_wou.infuse.none": "Você não tem blocos com calamidade",
+
+  "subtitles.rotp_wou.car_horn": "Buzina de carro",
+  "subtitles.rotp_wou.car_engine": "Motor de carro",
 
   "rotp_wou.explosion.nothing": "Nada",
 

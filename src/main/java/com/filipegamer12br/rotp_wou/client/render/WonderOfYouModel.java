@@ -6,10 +6,18 @@ import com.github.standobyte.jojo.client.render.entity.pose.*;
 import com.filipegamer12br.rotp_wou.entity.WonderOfYouEntity;
 import com.github.standobyte.jojo.client.render.entity.pose.anim.PosedActionAnimation;
 import com.github.standobyte.jojo.entity.stand.StandPose;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.model.ModelRenderer;
+import net.minecraft.util.math.MathHelper;
 
 
 public class WonderOfYouModel extends HumanoidStandModel<WonderOfYouEntity> {
+
+    private static final String[] ANIMATED_PARTS = {
+            "root", "head", "body", "torso", "badges", "skarf", "scarfEdge1", "scarfEdge2", "bone", "bone2", "bone3", "bone4",
+            "rightArm", "rightForeArm", "stick", "leftArm", "leftForeArm",
+            "rightLeg", "rightLowerLeg", "leftLeg", "leftLowerLeg"
+    };
 
     ModelRenderer stick;
     ModelRenderer bone;
@@ -21,6 +29,51 @@ public class WonderOfYouModel extends HumanoidStandModel<WonderOfYouEntity> {
 
     public WonderOfYouModel() {
         super();
+    }
+
+    /** Mistura as poses de repouso e de andar, para que uma passe para a outra sem saltos. */
+    @Override
+    public void setupAnim(WonderOfYouEntity entity, float walkAnimPos, float walkAnimSpeed, float ticks,
+            float yRotationOffset, float xRotation) {
+        float walk = entity.getStandPose() == StandPose.IDLE && !isFirstPersonView(entity) && !entity.getCurrentTask().isPresent()
+                ? entity.getWalkBlend(ticks - entity.tickCount) : 0;
+        if (walk <= 0) {
+            super.setupAnim(entity, walkAnimPos, walkAnimSpeed, ticks, yRotationOffset, xRotation);
+            return;
+        }
+
+        float[][] walkPose = new float[ANIMATED_PARTS.length][];
+        entity.setPosingWalk(true);
+        try {
+            super.setupAnim(entity, walkAnimPos, walkAnimSpeed, ticks, yRotationOffset, xRotation);
+        } finally {
+            entity.setPosingWalk(false);
+        }
+        for (int i = 0; i < ANIMATED_PARTS.length; i++) {
+            ModelRenderer part = getModelPart(ANIMATED_PARTS[i]);
+            if (part != null) {
+                walkPose[i] = new float[] { part.xRot, part.yRot, part.zRot, part.x, part.y, part.z };
+            }
+        }
+
+        super.setupAnim(entity, walkAnimPos, walkAnimSpeed, ticks, yRotationOffset, xRotation);
+        for (int i = 0; i < ANIMATED_PARTS.length; i++) {
+            ModelRenderer part = getModelPart(ANIMATED_PARTS[i]);
+            if (part != null && walkPose[i] != null) {
+                part.xRot = MathHelper.lerp(walk, part.xRot, walkPose[i][0]);
+                part.yRot = MathHelper.lerp(walk, part.yRot, walkPose[i][1]);
+                part.zRot = MathHelper.lerp(walk, part.zRot, walkPose[i][2]);
+                part.x = MathHelper.lerp(walk, part.x, walkPose[i][3]);
+                part.y = MathHelper.lerp(walk, part.y, walkPose[i][4]);
+                part.z = MathHelper.lerp(walk, part.z, walkPose[i][5]);
+            }
+        }
+    }
+
+    /** Em primeira pessoa no controle remoto, andar não mexe os braços na tela. */
+    private static boolean isFirstPersonView(WonderOfYouEntity entity) {
+        Minecraft mc = Minecraft.getInstance();
+        return mc.getCameraEntity() == entity && mc.options.getCameraType().isFirstPerson();
     }
 
     @Override

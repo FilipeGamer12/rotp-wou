@@ -11,7 +11,31 @@
   "action.rotp_wou.calamity_active": "Calamity: Active",
   "action.rotp_wou.explosion": "Explode %s",
   "action.rotp_wou.lightning_strike": "Lightning Strike",
-  "action.rotp_wou.calamity_car_attack": "Car Attack?!",
+  "action.rotp_wou.car_attack": "Car Attack?!",
+  "action.rotp_wou.calamity_car_ram": "Car Attack: Counter",
+  "action.rotp_wou.calamity_infuse": "Calamity Infuse",
+  "action.rotp_wou.calamity_infuse_remove": "Remove Calamity",
+  "action.rotp_wou.projection": "Projection",
+  "action.rotp_wou.akefu_disguise": "Disguise: Satoru Akefu",
+
+  "entity.rotp_wou.car_projectile": "Car",
+  "entity.rotp_wou.satoru_akefu": "Satoru Akefu",
+
+  "death.attack.rotp_wou.calamity": "%1$s met with a calamity while pursuing %2$s",
+  "death.attack.rotp_wou.calamity.item": "%1$s met with a calamity while pursuing %2$s (%3$s)",
+
+  "death.attack.rotp_wou.infused": "%1$s touched a block cursed by %2$s",
+  "death.attack.rotp_wou.infused.item": "%1$s touched a block cursed by %2$s",
+  "death.attack.rotp_wou.infused_unknown": "%1$s touched a cursed block",
+  "death.attack.rotp_wou.infused_unknown.player": "%1$s touched a cursed block",
+  "entity.rotp_wou.projection_phantom": "Wonder of You?",
+  "rotp_wou.infuse.count": "Blocks holding calamity: %s/%s",
+  "rotp_wou.infuse.not_infused": "This block holds no calamity of yours",
+  "rotp_wou.infuse.all_removed": "All of your calamities were removed (%s)",
+  "rotp_wou.infuse.none": "You have no blocks holding calamity",
+
+  "subtitles.rotp_wou.car_horn": "Car horn",
+  "subtitles.rotp_wou.car_engine": "Car engine",
 
   "rotp_wou.explosion.nothing": "Nothing",
 

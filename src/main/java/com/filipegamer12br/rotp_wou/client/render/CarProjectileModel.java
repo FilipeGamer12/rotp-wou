@@ -117,7 +117,8 @@ public class CarProjectileModel extends EntityModel<CarProjectileEntity> {
 
     @Override
     public void setupAnim(CarProjectileEntity entity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch){
-        this.RealCar.yRot = netHeadYaw;
+        // A frente do carro foi modelada em -X; gira para coincidir com a frente da entidade (-Z)
+        this.RealCar.yRot = -(float) Math.PI / 2F;
     }
 
     @Override

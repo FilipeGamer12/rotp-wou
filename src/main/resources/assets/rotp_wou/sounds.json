@@ -2,6 +2,14 @@
   "car_damage": {
     "sounds": ["rotp_wou:entity/tank_hurt_1","rotp_wou:entity/tank_hurt_2","rotp_wou:entity/tank_hurt_3","rotp_wou:entity/tank_hurt_4","rotp_wou:entity/tank_hurt_5"]
   },
+  "car_horn": {
+    "subtitle": "subtitles.rotp_wou.car_horn",
+    "sounds": ["rotp_wou:car_horn"]
+  },
+  "car_engine": {
+    "subtitle": "subtitles.rotp_wou.car_engine",
+    "sounds": ["rotp_wou:car_engine"]
+  },
 
 
   "calamity1": {
@@ -46,6 +54,46 @@
         "name": "rotp_wou:calamity5",
         "stream": true,
         "preload": true
+      }
+    ]
+  },
+  "wou_ost_30": {
+    "sounds": [
+      {
+        "name": "rotp_wou:wou_ost_full",
+        "type": "event"
+      }
+    ]
+  },
+  "wou_ost_60": {
+    "sounds": [
+      {
+        "name": "rotp_wou:wou_ost_full",
+        "type": "event"
+      }
+    ]
+  },
+  "wou_ost_75": {
+    "sounds": [
+      {
+        "name": "rotp_wou:wou_ost_full",
+        "type": "event"
+      }
+    ]
+  },
+  "wou_ost_90": {
+    "sounds": [
+      {
+        "name": "rotp_wou:wou_ost_full",
+        "type": "event"
+      }
+    ]
+  },
+  "wou_ost_120": {
+    "sounds": [
+      {
+        "name": "rotp_wou:wou_ost_full",
+        "type": "event"
       }
     ]
   },

@@ -12,9 +12,31 @@
   "action.rotp_wou.calamity_rain": "灾厄之雨",
   "action.rotp_wou.explosion": "引爆%s",
   "action.rotp_wou.lightning_strike": "闪电打击",
-  "action.rotp_wou.calamity_car_attack": "灾厄飞车",
+  "action.rotp_wou.car_attack": "灾厄飞车",
+  "action.rotp_wou.calamity_car_ram": "灾厄飞车：反击",
+  "action.rotp_wou.calamity_infuse": "灌注灾厄",
+  "action.rotp_wou.calamity_infuse_remove": "解除灾厄",
+  "action.rotp_wou.projection": "投影",
+  "action.rotp_wou.akefu_disguise": "伪装：明负悟",
   
   "entity.rotp_wou.car_projectile": "轿车",
+  "entity.rotp_wou.satoru_akefu": "明负悟",
+
+  "death.attack.rotp_wou.calamity": "%1$s在追击%2$s时遭遇了灾厄",
+  "death.attack.rotp_wou.calamity.item": "%1$s在追击%2$s时遭遇了灾厄（%3$s）",
+
+  "death.attack.rotp_wou.infused": "%1$s触碰了被%2$s诅咒的方块",
+  "death.attack.rotp_wou.infused.item": "%1$s触碰了被%2$s诅咒的方块",
+  "death.attack.rotp_wou.infused_unknown": "%1$s触碰了被诅咒的方块",
+  "death.attack.rotp_wou.infused_unknown.player": "%1$s触碰了被诅咒的方块",
+  "entity.rotp_wou.projection_phantom": "奇迹于你？",
+  "rotp_wou.infuse.count": "灾厄方块：%s/%s",
+  "rotp_wou.infuse.not_infused": "这个方块没有你的灾厄",
+  "rotp_wou.infuse.all_removed": "已解除你的所有灾厄（%s）",
+  "rotp_wou.infuse.none": "你没有灌注灾厄的方块",
+
+  "subtitles.rotp_wou.car_horn": "汽车鸣笛",
+  "subtitles.rotp_wou.car_engine": "汽车引擎",
 
   "rotp_wou.explosion.nothing": "未触发灾厄",
 

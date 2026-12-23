@@ -1,28 +1,36 @@
 package com.filipegamer12br.rotp_wou.action;
 
+import com.filipegamer12br.rotp_wou.WouConfig;
+import com.filipegamer12br.rotp_wou.entity.CalamityTntEntity;
 import com.filipegamer12br.rotp_wou.entity.WonderOfYouEntity;
 import com.filipegamer12br.rotp_wou.init.InitSounds;
-import com.github.standobyte.jojo.action.ActionConditionResult;
+import com.filipegamer12br.rotp_wou.calamity.CalamityTargets;
 import com.github.standobyte.jojo.action.stand.StandEntityAction;
 import com.github.standobyte.jojo.entity.stand.StandEntity;
 import com.github.standobyte.jojo.entity.stand.StandEntityTask;
 import com.github.standobyte.jojo.power.impl.stand.IStandPower;
+import com.github.standobyte.jojo.util.mod.JojoModUtil;
+
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.item.TNTEntity;
 import net.minecraft.entity.monster.CreeperEntity;
-import net.minecraft.util.math.AxisAlignedBB;
-import net.minecraft.util.math.BlockPos;
+import net.minecraft.util.math.EntityRayTraceResult;
 import net.minecraft.util.math.RayTraceResult;
 import net.minecraft.util.math.vector.Vector3d;
+import net.minecraft.util.text.IFormattableTextComponent;
+import net.minecraft.util.text.ITextComponent;
+import net.minecraft.util.text.TranslationTextComponent;
 import net.minecraft.world.Explosion;
 import net.minecraft.world.World;
-
-import java.util.List;
-import java.util.Random;
+import net.minecraftforge.event.ForgeEventFactory;
 
 public class ExplodeVariations extends StandEntityAction {
-    private String nameOfTarget;
+    private static final double RANGE = 100;
+
+    // Nome do alvo exibido no HUD, recalculado no máximo uma vez por tick (só no cliente)
+    private ITextComponent hudTargetName;
+    private int hudTargetTick = -1;
 
     public ExplodeVariations(StandEntityAction.Builder builder) {
         super(builder);
@@ -30,85 +38,68 @@ public class ExplodeVariations extends StandEntityAction {
 
     @Override
     public void standPerform(World world, StandEntity standEntity, IStandPower userPower, StandEntityTask task) {
-        if (!world.isClientSide()) {
+        if (world.isClientSide()) {
+            return;
+        }
+        RayTraceResult target = CalamityTargets.aimWithStand(standEntity, userPower.getUser(), RANGE, task.getTarget());
+        boolean hasTarget = target != null && target.getType() == RayTraceResult.Type.ENTITY;
+        if (standEntity instanceof WonderOfYouEntity) {
+            ((WonderOfYouEntity) standEntity).setActionCharged(this, hasTarget); // sem alvo, não gasta stamina
+        }
+        if (!hasTarget) {
+            return;
+        }
 
-            if (world.getServer() == null) // thx weever
-                return;
-
-            // Realiza o ray tracing (linha de visão) para encontrar o alvo
-            RayTraceResult target = standEntity.aimWithStandOrUser(100, task.getTarget()); // Alcança até 100 blocos
-
-            // Verifica se o ray tracing acertou algo
-            if (target != null && target.getType() == RayTraceResult.Type.ENTITY) {
-                // Obtém a posição do alvo (onde o Stand está mirando)
-                Vector3d pos = target.getLocation();
-                if (pos != null) {
-                    standEntity.playSound(InitSounds.CALAMITY4.get(), 1F, 1);
-                    // Verifica o tipo de explosão a ser gerada
-                    Random random = new Random();
-                    switch (random.nextInt(3)) {
-                        case 0:
-                            // TNT normal
-                            BlockPos targetBlockPos = new BlockPos(pos.x, pos.y, pos.z);
-                            TNTEntity tnt = new TNTEntity(world, targetBlockPos.getX(), targetBlockPos.getY(), targetBlockPos.getZ(), null);
-                            world.addFreshEntity(tnt); // Adiciona o TNT no mundo
-                            tnt.setFuse(10); // Define o fuse para 10 ticks (0.5 segundos)
-
-                            // Agendar a explosão após 0.5 segundos
-                            world.getServer().execute(() -> {
-                                // Cria a explosão manualmente, sem afetar o terreno
-                                Explosion explosion = new Explosion(world, tnt, null, null, targetBlockPos.getX(), targetBlockPos.getY(), targetBlockPos.getZ(), 0.0F, false, Explosion.Mode.NONE);
-                                explosion.explode(); // Detona a explosão
-                            });
-                            break;
-
-                        case 1:
-                            // Explosão padrão do mundo
-                            world.explode(standEntity, pos.x, pos.y, pos.z, 2.0f, false, Explosion.Mode.BREAK);
-                            break;
-
-                        case 2:
-                            // Criar um Creeper e explodir
-                            CreeperEntity creeper = new CreeperEntity(EntityType.CREEPER, world);
-                            creeper.setPos(pos.x, pos.y, pos.z);
-                            world.addFreshEntity(creeper);
-                            creeper.ignite(); // Aciona a explosão do Creeper
-                            break;
-                    }
-                }
-            }
+        Vector3d pos = target.getLocation();
+        LivingEntity user = userPower.getUser();
+        standEntity.playSound(InitSounds.CALAMITY4.get(), 1F, 1F);
+        switch (world.random.nextInt(3)) {
+            case 0:
+                // TNT que explode após 0.5 segundo, sem afetar o terreno
+                TNTEntity tnt = new CalamityTntEntity(world, pos.x, pos.y, pos.z, user);
+                tnt.setFuse(10);
+                world.addFreshEntity(tnt);
+                break;
+            case 1:
+                Explosion.Mode mode = WouConfig.EXPLOSION_BREAKS_BLOCKS.get() && ForgeEventFactory.getMobGriefingEvent(world, standEntity)
+                        ? Explosion.Mode.BREAK : Explosion.Mode.NONE;
+                world.explode(standEntity, pos.x, pos.y, pos.z, 2.0F, false, mode);
+                break;
+            default:
+                CreeperEntity creeper = new CreeperEntity(EntityType.CREEPER, world);
+                creeper.setPos(pos.x, pos.y, pos.z);
+                creeper.ignite();
+                world.addFreshEntity(creeper);
+                break;
         }
     }
 
     @Override
-    public boolean greenSelection(IStandPower power, ActionConditionResult conditionCheck) {
-        return false;
+    public float getStaminaCost(IStandPower power) {
+        if (power != null && power.getStandManifestation() instanceof WonderOfYouEntity
+                && ((WonderOfYouEntity) power.getStandManifestation()).wasJustPerformedForFree(this)) {
+            return 0;
+        }
+        return super.getStaminaCost(power);
     }
 
-    // Método auxiliar para encontrar o alvo mais próximo
-    private LivingEntity getTargetEntity(WonderOfYouEntity standEntity) {
-        // Obtém o vetor de direção para onde o Stand está olhando
-        Vector3d lookDirection = standEntity.getLookAngle();
+    @Override
+    public IFormattableTextComponent getTranslatedName(IStandPower power, String key) {
+        return new TranslationTextComponent(key, getTargetName(power));
+    }
 
-        // Obtém a posição atual do Stand
-        Vector3d standPosition = standEntity.position();
-
-        // Define o alcance máximo de detecção (por exemplo, 10 blocos)
-        double maxDistance = 10.0;
-
-        // Calcula a posição final da linha de visão
-        Vector3d lookEndPosition = standPosition.add(lookDirection.x * maxDistance, lookDirection.y * maxDistance, lookDirection.z * maxDistance);
-
-        // Encontra as entidades dentro de um "raio" ao longo da linha de visão
-        List<LivingEntity> entitiesInSight = standEntity.level.getEntitiesOfClass(LivingEntity.class,
-                new AxisAlignedBB(standPosition, lookEndPosition).inflate(1.0D)); // Um pequeno "raio" de 1 bloco para garantir que as entidades próximas sejam detectadas
-
-        for (LivingEntity entity : entitiesInSight) {
-            if (entity != standEntity) { // Garante que o Stand não seja o alvo
-                return entity; // Retorna a primeira entidade encontrada
-            }
+    private ITextComponent getTargetName(IStandPower power) {
+        LivingEntity user = power != null ? power.getUser() : null;
+        if (user == null || !user.level.isClientSide()) {
+            return new TranslationTextComponent("rotp_wou.explosion.nothing");
         }
-
-        return null; // Retorna null caso não haja entidades na linha de visão
+        if (hudTargetName == null || hudTargetTick != user.tickCount) {
+            hudTargetTick = user.tickCount;
+            RayTraceResult target = JojoModUtil.rayTrace(user, RANGE, entity -> entity != power.getStandManifestation());
+            hudTargetName = target instanceof EntityRayTraceResult
+                    ? ((EntityRayTraceResult) target).getEntity().getDisplayName()
+                    : new TranslationTextComponent("rotp_wou.explosion.nothing");
+        }
+        return hudTargetName;
     }
 }

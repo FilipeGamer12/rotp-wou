@@ -1,6 +1,7 @@
 package com.filipegamer12br.rotp_wou.action;
 
 import com.filipegamer12br.rotp_wou.init.InitSounds;
+import com.filipegamer12br.rotp_wou.calamity.CalamityTargets;
 import com.github.standobyte.jojo.action.ActionTarget;
 import com.github.standobyte.jojo.action.ActionTarget.TargetType;
 import com.github.standobyte.jojo.action.stand.StandEntityAction;
@@ -24,7 +25,7 @@ public class LightningStrike extends StandEntityAction {
     @Override
     public void standPerform(World world, StandEntity standEntity, IStandPower userPower, StandEntityTask task) {
         if (!world.isClientSide()) {
-            RayTraceResult target = standEntity.aimWithStandOrUser(100, task.getTarget()); // Alcança até 100 blocos
+            RayTraceResult target = CalamityTargets.aimWithStand(standEntity, userPower.getUser(), 100, task.getTarget()); // Alcança até 100 blocos
             Vector3d pos = target.getLocation();
             if (pos != null) {
                 // Invoca o raio no local

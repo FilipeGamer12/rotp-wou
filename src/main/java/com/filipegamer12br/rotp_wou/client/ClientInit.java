@@ -2,7 +2,8 @@ package com.filipegamer12br.rotp_wou.client;
 
 import com.filipegamer12br.rotp_wou.WonderOfYouAddon;
 import com.filipegamer12br.rotp_wou.client.render.WonderOfYouRenderer;
-import com.filipegamer12br.rotp_wou.client.render.CarProjectileRenderer; // Import do renderizador do carro
+import com.filipegamer12br.rotp_wou.client.render.CarProjectileRenderer;
+import com.filipegamer12br.rotp_wou.client.render.PhantomRenderer; // Import do renderizador do carro
 import com.filipegamer12br.rotp_wou.init.InitStands;
 import com.filipegamer12br.rotp_wou.init.InitEntities; // Import do registro da entidade carro
 import com.github.standobyte.jojo.client.ui.standstats.StandStatsRenderer;
@@ -26,5 +27,8 @@ public class ClientInit {
         // Registro do renderizador para CarProjectile
         RenderingRegistry.registerEntityRenderingHandler(
                 InitEntities.CAR_PROJECTILE.get(), CarProjectileRenderer::new);
+
+        RenderingRegistry.registerEntityRenderingHandler(
+                InitEntities.PHANTOM.get(), PhantomRenderer::new);
     }
 }
